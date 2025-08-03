@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship day 2025:- code by Prince Singh</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-100">
+    <!-- Password Modal -->
+    <div id="password-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Enter Password</h2>
+            
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password:</label>
+                <input type="password" id="password" class="password-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+            </div>
+            
+            <div class="mb-6">
+                <p class="password-hint text-sm">Hint: In which month did we start talking?</p>
+            </div>
+            
+            <div class="flex justify-center">
+                <button id="submit-password" class="btn-primary px-6 py-2 rounded-lg text-white font-medium">
+                    Submit
+                </button>
+            </div>
+            
+            <div id="password-error" class="mt-4 text-red-500 text-center hidden">
+                Wrong password please try again!
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white bg-opacity-90 shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">
+                Friendship Day Celebration
+            </h1>
+            <div class="flex space-x-2">
+                <button id="prev-btn" class="px-3 py-1 rounded-full bg-gray-200 hover:bg-gray-300 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button id="next-btn" class="px-3 py-1 rounded-full bg-gray-200 hover:bg-gray-300 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="progress-bar" style="width: 0%"></div>
+    </nav>
+
+    <!-- Slides Container -->
+    <div class="container mx-auto px-4 pt-20 pb-10">
+        <!-- Welcome Slide -->
+        <div class="slide active-slide min-h-[80vh] flex-col justify-center items-center text-center" id="slide-1">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 mt-10">
+                <div class="relative mb-6">
+                    <svg class="w-full h-32" viewBox="0 0 400 100">
+                        <defs>
+                            <linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#FF9A9E"/>
+                                <stop offset="20%" stop-color="#FAD0C4"/>
+                                <stop offset="40%" stop-color="#FFECD2"/>
+                                <stop offset="60%" stop-color="#FCB69F"/>
+                                <stop offset="80%" stop-color="#667EEA"/>
+                                <stop offset="100%" stop-color="#764BA2"/>
+                            </linearGradient>
+                        </defs>
+                        <text x="50%" y="50%" font-size="40" font-weight="bold" text-anchor="middle" dy=".35em" fill="url(#rainbow)">Happy Friendship Day!</text>
+                    </svg>
+                    
+                    <div class="absolute -top-10 -right-10">
+                        <svg class="w-24 h-24 text-yellow-400 opacity-70" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                        </svg>
+                    </div>
+                    <div class="absolute -bottom-8 -left-8">
+                        <svg class="w-16 h-16 text-pink-400 opacity-70" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <p class="text-lg text-gray-600 mb-8">Be Ready for Friendship Day Celebration with some exicted games and Q&A!! </p>
+                
+                <div class="flex justify-center">
+                    <button onclick="nextSlide()" class="btn-primary px-8 py-3 rounded-full text-white font-medium shadow-lg">
+                        Let's Celebrate!!
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-12 flex justify-center space-x-8">
+                <div class="animate-bounce">
+                    <span class="text-5xl">🎉</span>
+                </div>
+                <div class="animate-bounce delay-100">
+                    <span class="text-5xl">🎈</span>
+                </div>
+                <div class="animate-bounce delay-200">
+                    <span class="text-5xl">🎁</span>
+                </div>
+                <div class="animate-bounce delay-300">
+                    <span class="text-5xl">✨</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Selection Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-2">
+            <h2 class="text-3xl font-bold text-center mb-2 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Select a Game😍</h2>
+            <p class="text-gray-600 text-center mb-10">Choose a game in these exiting game!!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Game 1 -->
+                <div class="game-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+                        <span class="text-6xl">🧠</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Friendship Quiz</h3>
+                        <p class="text-gray-600 mb-4">About Our Friendship!!</p>
+                        <button onclick="startGame('quiz')" class="btn-primary w-full py-2 rounded-lg text-white font-medium">
+                            Let's Start
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-pink-500 to-red-400 flex items-center justify-center">
+                        <span class="text-6xl">🎮</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Memory Match</h3>
+                        <p class="text-gray-600 mb-4">Tell me how many attempts you took!!</p>
+                        <button onclick="startGame('memory')" class="btn-primary w-full py-2 rounded-lg text-white font-medium">
+                            Let's Start
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                        <span class="text-6xl">🎯</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Truth or Dare</h3>
+                        <p class="text-gray-600 mb-4">Classic game with a Friendship twist!</p>
+                        <button onclick="startGame('truthDare')" class="btn-primary w-full py-2 rounded-lg text-white font-medium">
+                            Let's Start
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-center mt-12 mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Extra Fun!!</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Game 4 -->
+                <div class="game-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-green-500 to-teal-400 flex items-center justify-center">
+                        <span class="text-6xl">🎨</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Friendship Art Studio🤣🤣</h3>
+                        <p class="text-gray-600 mb-4">Stickers aur templates ke saath amazing dosti art banao!</p>
+                        <button onclick="startGame('drawing')" class="btn-primary w-full py-2 rounded-lg text-white font-medium">
+                            Let's Draw
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 5 -->
+                <div class="game-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                        <span class="text-6xl">🎡</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Friendship Wheel</h3>
+                        <p class="text-gray-600 mb-4">Wheel spin karke masti bhare dosti dares aur challenges paao!</p>
+                        <button onclick="startGame('wheel')" class="btn-primary w-full py-2 rounded-lg text-white font-medium">
+                            Let's Spin
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 6 -->
+                <div class="game-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-purple-400 to-pink-300 flex items-center justify-center">
+                        <span class="text-6xl">🙅‍♂️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Never Have I Ever</h3>
+                        <p class="text-gray-600 mb-4">Is classic Friendship game se secrets reveal karo!(Send me secrets🤣)</p>
+                        <button onclick="startGame('never')" class="btn-primary w-full py-2 rounded-lg text-white font-medium">
+                            Let's Play
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Game Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-3">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">How much do you know me?</h2>
+                    <div class="px-4 py-1 bg-purple-100 text-purple-800 rounded-full">
+                        Question <span id="current-question">1</span>/3
+                    </div>
+                </div>
+                
+                <div id="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="quiz-question active">
+                        <h3 class="text-xl font-medium mb-4 editable" contenteditable="true">Sabse zyada main kis cheez me expert hoon?</h3>
+                        <div class="space-y-3">
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">Tech & coding 💻</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition correct-answer">
+                                <span class="editable" contenteditable="true">Masti aur comedy 😜</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">Gaming 🎮</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">Flirting master 😏</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="quiz-question hidden">
+                        <h3 class="text-xl font-medium mb-4 editable" contenteditable="true">Jab mera mood off hota hai to main kya karta hoon?</h3>
+                        <div class="space-y-3">
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">Soya rehta hoon full day 🛌</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">Status lga deta hoon 😶</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition correct-answer">
+                                <span class="editable" contenteditable="true">Bhojpuri gana sunta hoon 🎵</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">Dost se baat karta hoon silently ☕</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="quiz-question hidden">
+                        <h3 class="text-xl font-medium mb-4 editable" contenteditable="true">Hum last time kab mile the?</h3>
+                        <div class="space-y-3">
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">April 🌸</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition correct-answer">
+                                <span class="editable" contenteditable="true">February ❄️</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">November 🍂</span>
+                            </button>
+                            <button class="option-btn w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-purple-400 transition">
+                                <span class="editable" contenteditable="true">August ☀️</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="quiz-result" class="hidden bg-gradient-to-r from-purple-100 to-pink-100 p-6 rounded-xl mt-6">
+                    <h3 class="text-xl font-bold text-center mb-3">Tumhara Score: <span id="quiz-score">0</span>/3</h3>
+                    <p id="quiz-feedback" class="text-center"></p>
+                </div>
+                
+                <div class="mt-8 flex justify-between">
+                    <button id="quiz-prev" class="px-6 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition disabled:opacity-50" disabled>Pichla</button>
+                    <button id="quiz-next" class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Agla</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Memory Game Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Memory Match</h2>
+                    <div class="flex space-x-4">
+                        <div class="px-4 py-1 bg-purple-100 text-purple-800 rounded-full">
+                            Moves: <span id="memory-moves">0</span>
+                        </div>
+                        <div class="px-4 py-1 bg-green-100 text-green-800 rounded-full">
+                            Pairs: <span id="memory-pairs">0</span>/8
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 mb-6">Match the Flip😍</p>
+                
+                <div id="memory-board" class="grid grid-cols-4 gap-4">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button id="memory-reset" class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Reset Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Truth or Dare Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-5">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Truth or Dare</h2>
+                
+                <div class="flex justify-center space-x-6 mb-8">
+                    <button id="truth-btn" class="btn-primary px-8 py-3 rounded-full text-white font-medium">Truth</button>
+                    <button id="dare-btn" class="btn-secondary px-8 py-3 rounded-full text-white font-medium">Dare</button>
+                </div>
+                
+                <div class="truth-dare-card mx-auto">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="text-center">
+                                <h3 id="card-type" class="text-2xl font-bold mb-2">Truth ya Dare Chuno</h3>
+                                <p class="text-white text-opacity-80">Card par click karo reveal karne ke liye</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <p id="card-content" class="text-xl font-medium text-center editable" contenteditable="true">
+                                Here you show your truth and dare challenges...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button id="next-td" class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Next Question</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Drawing Game Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Friendship Art Studio</h2>
+                    <div class="px-4 py-1 bg-purple-100 text-purple-800 rounded-full">
+                        <span id="drawing-prompt">Kuch mast banao!🤣</span>
+                    </div>
+                </div>
+                
+                <div class="drawing-tools flex flex-wrap justify-center gap-2 mb-4">
+                    <div class="flex items-center bg-gray-100 p-2 rounded-lg">
+                        <span class="mr-2 text-sm font-medium">Colors:</span>
+                        <div class="color-tool active" style="background-color: #000000;" data-color="#000000"></div>
+                        <div class="color-tool" style="background-color: #FF0000;" data-color="#FF0000"></div>
+                        <div class="color-tool" style="background-color: #00FF00;" data-color="#00FF00"></div>
+                        <div class="color-tool" style="background-color: #0000FF;" data-color="#0000FF"></div>
+                        <div class="color-tool" style="background-color: #FFFF00;" data-color="#FFFF00"></div>
+                        <div class="color-tool" style="background-color: #FF00FF;" data-color="#FF00FF"></div>
+                        <div class="color-tool" style="background-color: #00FFFF;" data-color="#00FFFF"></div>
+                    </div>
+                    
+                    <div class="flex items-center bg-gray-100 p-2 rounded-lg">
+                        <span class="mr-2 text-sm font-medium">Size:</span>
+                        <div class="brush-size" data-size="3">
+                            <div class="brush-size-inner" style="width: 3px; height: 3px;"></div>
+                        </div>
+                        <div class="brush-size active" data-size="5">
+                            <div class="brush-size-inner" style="width: 5px; height: 5px;"></div>
+                        </div>
+                        <div class="brush-size" data-size="10">
+                            <div class="brush-size-inner" style="width: 10px; height: 10px;"></div>
+                        </div>
+                        <div class="brush-size" data-size="15">
+                            <div class="brush-size-inner" style="width: 15px; height: 15px;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center bg-gray-100 p-2 rounded-lg">
+                        <span class="mr-2 text-sm font-medium">Templates:</span>
+                        <button id="template-none" class="px-2 py-1 bg-white rounded text-sm">Koi nahi</button>
+                        <button id="template-heart" class="px-2 py-1 bg-white rounded text-sm ml-1">Dil</button>
+                        <button id="template-frame" class="px-2 py-1 bg-white rounded text-sm ml-1">Frame</button>
+                    </div>
+                </div>
+                
+                <div class="sticker-container bg-gray-100 p-2 rounded-lg mb-4">
+                    <span class="mr-2 text-sm font-medium">Stickers:</span>
+                    <div class="sticker" data-emoji="❤️">❤️</div>
+                    <div class="sticker" data-emoji="🎁">🎁</div>
+                    <div class="sticker" data-emoji="🌟">🌟</div>
+                    <div class="sticker" data-emoji="🎈">🎈</div>
+                    <div class="sticker" data-emoji="🎉">🎉</div>
+                    <div class="sticker" data-emoji="✨">✨</div>
+                    <div class="sticker" data-emoji="🤝">🤝</div>
+                    <div class="sticker" data-emoji="🌈">🌈</div>
+                    <div class="sticker" data-emoji="😂">😂</div>
+                    <div class="sticker" data-emoji="🥳">🥳</div>
+                    <div class="sticker" data-emoji="👯">👯</div>
+                    <div class="sticker" data-emoji="🙌">🙌</div>
+                </div>
+                
+                <div class="relative">
+                    <canvas id="drawing-canvas" class="drawing-canvas w-full" height="400"></canvas>
+                    <img id="drawing-template" class="drawing-template" src="" alt="">
+                </div>
+                
+                <div class="mt-8 flex justify-center space-x-4">
+                    <button id="clear-drawing" class="px-6 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition">Clear</button>
+                    <button id="new-prompt" class="btn-secondary px-6 py-2 rounded-lg text-white font-medium">New Prompt</button>
+                    <button id="save-drawing" class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Save it</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wheel Game Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-7">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Friendship Wheel</h2>
+                
+                <p class="text-gray-600 text-center mb-6">Spin the wheel for fun friendship challenges!</p>
+                
+                <div class="wheel-container">
+                    <div class="wheel" id="friendship-wheel">
+                        <!-- Wheel sections will be generated by JavaScript -->
+                    </div>
+                    <div class="wheel-arrow"></div>
+                    <div class="wheel-challenge" id="wheel-challenge">
+                        <p class="wheel-challenge-text" id="wheel-challenge-text"></p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 flex justify-center">
+                    <button id="spin-wheel" class="btn-primary px-8 py-3 rounded-full text-white font-medium">Spin Wheel</button>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p id="wheel-result" class="text-xl font-medium"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Never Have I Ever Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-8">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Never Have I Ever</h2>
+                
+                <p class="text-gray-600 text-center mb-8">Card par click karo "Never Have I Ever" statement reveal karne ke liye. Agar tumne wo kiya hai, to apne drink ka ek sip lo ya koi forfeit karo!</p>
+                
+                <div class="never-have-i-ever-card mx-auto">
+                    <div class="never-card-inner">
+                        <div class="never-card-front">
+                            <div class="text-center">
+                                <h3 class="text-2xl font-bold mb-2">Never Have I Ever...</h3>
+                                <p class="text-white text-opacity-80">Card par click karo reveal karne ke liye</p>
+                            </div>
+                        </div>
+                        <div class="never-card-back">
+                            <p id="never-content" class="text-xl font-medium text-center editable" contenteditable="true">
+                                Tumhara statement yahan dikhega...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button id="next-never" class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Next Statement</button>
+                </div>
+                
+                <div class="mt-6 flex justify-center space-x-4">
+                    <button id="add-never" class="px-6 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition">Add your Statement</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Message Slide -->
+        <div class="slide min-h-[80vh] flex-col justify-center items-center" id="slide-9">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-purple-500 to-pink-500 opacity-20"></div>
+                
+                <h2 class="text-3xl font-bold text-center mt-8 mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500">Message for you!!</h2>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl border border-pink-100 mb-8">
+                    <p id="final-message" class="text-xl text-gray-700 italic text-center editable" contenteditable="true">
+                        Itne amazing dost hone ke liye thank you. Tumhari kindness, support, aur saath mein jo hasi mazak karte hain wo mere liye bahut special hai. Hamari dosti aur bhi saalon tak aise hi bani rahe! Happy Friendship Day(3rd August2025)!
+                    </p>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button id="celebrate-btn" class="btn-primary px-8 py-3 rounded-full text-white font-medium">
+                        Celebrate Friendship Day!!
+                    </button>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p class="text-sm text-gray-500">Ek khaas dost ke liye ❤️ se banaya</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer text centered -->
+<div class="footer-text">
+  By Prince Singh
+</div>
+
+<!-- Instagram icon at bottom-right -->
+<a href="https://www.instagram.com/priince_.singh?igsh=MXdrdzhkZWZueDJzcQ==" 
+   target="_blank" class="insta-link">
+  <img src="https://img.icons8.com/color/48/instagram-new--v1.png" 
+       alt="Instagram" class="insta-icon" />
+</a>
+
+    <script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'968f614cc15fcf00',t:'MTc1NDE1NjYzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

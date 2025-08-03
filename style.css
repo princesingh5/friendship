@@ -1,0 +1,534 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.slide {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.active-slide {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.game-card {
+    transition: all 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    border-radius: 50%;
+    animation: fall 5s ease-in infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.progress-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+}
+
+.option-btn {
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+    transform: scale(1.02);
+}
+
+.option-btn.selected {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.truth-dare-card {
+    perspective: 1000px;
+    height: 300px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    transform: rotateY(180deg);
+    padding: 1.5rem;
+}
+
+.editable:focus {
+    outline: 2px dashed #764ba2;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.memory-card {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.memory-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.memory-front, .memory-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+}
+
+.memory-back {
+    transform: rotateY(180deg);
+}
+
+.wheel-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 3s ease-out;
+    box-shadow: 0 0 0 5px #764ba2, 0 0 0 15px #fff, 0 0 0 18px #764ba2;
+}
+
+.wheel-section {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: bottom right;
+    clip-path: polygon(100% 100%, 0 100%, 100% 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wheel-arrow {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 30px solid #764ba2;
+    z-index: 10;
+}
+
+.wheel-text {
+    position: absolute;
+    transform-origin: bottom right;
+    width: 100px;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.drawing-canvas {
+    border: 2px solid #764ba2;
+    border-radius: 8px;
+    cursor: crosshair;
+    background-color: white;
+}
+
+.drawing-tools {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.color-tool {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: transform 0.2s;
+}
+
+.color-tool:hover, .color-tool.active {
+    transform: scale(1.2);
+    border-color: #764ba2;
+}
+
+.emoji-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: emojifall 3s linear infinite;
+}
+
+@keyframes emojifall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.photo-booth {
+    position: relative;
+    width: 320px;
+    height: 240px;
+    margin: 0 auto;
+    border: 10px solid #764ba2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.photo-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.photo-frame-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 5px solid white;
+}
+
+.top-left {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.top-right {
+    top: 10px;
+    right: 10px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.bottom-left {
+    bottom: 10px;
+    left: 10px;
+    border-right: none;
+    border-top: none;
+}
+
+.bottom-right {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+.photo-sticker {
+    position: absolute;
+    z-index: 1;
+    user-select: none;
+    cursor: move;
+}
+
+.friendship-bracelet {
+    width: 300px;
+    height: 60px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bracelet-thread {
+    position: absolute;
+    height: 10px;
+    width: 100%;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}
+
+.bracelet-bead {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+}
+
+.bracelet-bead:hover {
+    transform: scale(1.2);
+}
+
+.brush-size {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.brush-size:hover, .brush-size.active {
+    transform: scale(1.2);
+    background-color: #e0e0e0;
+}
+
+.brush-size-inner {
+    background-color: #333;
+    border-radius: 50%;
+}
+
+.stamp-tool {
+    width: 40px;
+    height: 40px;
+    margin: 0 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.stamp-tool:hover, .stamp-tool.active {
+    transform: scale(1.2);
+    background-color: #e0e0e0;
+}
+
+.wheel-challenge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border-radius: 50%;
+    width: 60%;
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.wheel-challenge.active {
+    opacity: 1;
+}
+
+.wheel-challenge-text {
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    color: #764ba2;
+}
+
+.password-input {
+    letter-spacing: 0.5em;
+    font-weight: bold;
+}
+
+.password-hint {
+    font-style: italic;
+    color: #764ba2;
+}
+
+.never-have-i-ever-card {
+    perspective: 1000px;
+    height: 300px;
+}
+
+.never-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.never-flipped .never-card-inner {
+    transform: rotateY(180deg);
+}
+
+.never-card-front, .never-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+}
+
+.never-card-front {
+    background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    color: white;
+}
+
+.never-card-back {
+    background: linear-gradient(135deg, #3494E6 0%, #EC6EAD 100%);
+    transform: rotateY(180deg);
+    padding: 1.5rem;
+}
+
+.sticker-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.sticker {
+    font-size: 24px;
+    margin: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.sticker:hover {
+    transform: scale(1.2);
+}
+
+.drawing-template {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.2;
+    pointer-events: none;
+}
+/* Footer center text */
+.footer-text {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  font-family: sans-serif;
+  color: #000;
+}
+
+/* Instagram icon bottom-right */
+.insta-link {
+  position: fixed;
+  bottom: 10px;
+  right: 15px;
+}
+
+.insta-icon {
+  width: 35px;
+  height: 35px;
+  transition: transform 0.2s ease;
+}
+
+.insta-icon:hover {
+  transform: scale(1.2);
+}
